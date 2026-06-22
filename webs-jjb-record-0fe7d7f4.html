@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jjb · 快速识别站点用途的卡片说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f9fc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+      padding: 2rem 1.25rem;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉 – 留白卡片式hero */
+    .hero {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 3rem 2rem 2.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #64748b;
+      max-width: 480px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 信息卡片网格 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.75rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid #e9edf4;
+      display: inline-block;
+    }
+
+    .card p, .card li {
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: #6366f1;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: #f1f5f9;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #1e293b;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .link-sentence {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.8;
+    }
+
+    .link-sentence a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .link-sentence a:hover {
+      border-bottom-color: #2563eb;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 1.8rem;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.25rem 0.75rem;
+      }
+      .hero {
+        padding: 2rem 1rem 1.75rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .card {
+        padding: 1.25rem 1.25rem;
+      }
+      .link-sentence {
+        padding: 1.2rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 主视觉 -->
+    <div class="hero">
+      <h1><span>jjb</span> 是什么</h1>
+      <div class="sub">一个让人快速理解站点用途的说明页风格拆解——卡片、留白、克制叙事。</div>
+      <div class="badge">信息卡片式 · 极简说明</div>
+    </div>
+
+    <!-- 用途卡片 + 适合人群 混合呈现 -->
+    <div class="card-grid">
+      <div class="card">
+        <h2>典型用途</h2>
+        <p>把 <a href="https://webs-jjb.com" style="color:#2563eb;font-weight:500;text-decoration:none;">jjb</a> 作为站名或标识，通常用于快速展示个人工具集、轻量级信息面板或导航索引页。它不强调复杂后台，更侧重让访问者一眼判断“这个站点能做什么”。</p>
+        <div class="tags">
+          <span class="tag">导航页</span>
+          <span class="tag">工具索引</span>
+          <span class="tag">轻说明</span>
+          <span class="tag">卡片展示</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>适合人群</h2>
+        <ul>
+          <li>希望用极简页面整理自己常用资源的个人</li>
+          <li>需要快速搭建“形象页 + 链接聚合”的创作者</li>
+          <li>对页面排版有克制偏好、不想要冗余装饰的访客</li>
+          <li>想参考信息卡片式结构来组织内容的人</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>场景举例</h2>
+        <ul>
+          <li>个人工具箱入口 — 把常用链接、文档、小工具集中在一页</li>
+          <li>产品快速说明 — 用卡片区分用途、人群、典型问题</li>
+          <li>实验性项目主页 — 用留白和清晰层级传递专注感</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 自然链接句子 -->
+    <div class="link-sentence">
+      如果你正在寻找一个结构清晰、没有多余噪声的卡片式说明页，可以看看 <a href="https://webs-jjb.com">jjb</a> 的呈现方式——它把用途、人群和场景用独立卡片组织起来，信息层级一目了然。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2>常见问题摘要</h2>
+      <div class="faq-item">
+        <strong>这个页面风格有什么特点？</strong>
+        <p>极简留白，窄正文宽度（720px），卡片区分内容块，标题层级清晰，不依赖大图或动画。</p>
+      </div>
+      <div class="faq-item">
+        <strong>可以直接套用这种结构吗？</strong>
+        <p>可以。这种信息卡片式适合作为个人说明页、工具索引页或轻量产品介绍页的基础框架。</p>
+      </div>
+      <div class="faq-item">
+        <strong>“jjb” 是指特定服务吗？</strong>
+        <p>这里指站点标识，具体用途以实际页面内容为准。当前页面只是展示一种说明页的整理方式。</p>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      基于卡片式结构 · 极简说明页示例
+    </div>
+  </div>
+</body>
+</html>
